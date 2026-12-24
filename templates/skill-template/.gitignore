@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+state/
+out/
+dist/
+.DS_Store
+Thumbs.db

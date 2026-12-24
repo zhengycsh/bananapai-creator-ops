@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="bananapai-creator-ops — 创作者底座与复盘工作台">
+  <rect width="1200" height="380" fill="#FAFAF8"/>
+  <rect x="0" y="0" width="1200" height="5" fill="#111827"/>
+  <!-- subtle ruled paper lines -->
+  <line x1="72" y1="92" x2="1128" y2="92" stroke="#E7E5E4" stroke-width="1"/>
+  <line x1="72" y1="312" x2="1128" y2="312" stroke="#E7E5E4" stroke-width="1"/>
+  <!-- left accent bar -->
+  <rect x="72" y="54" width="44" height="3" fill="#DC2626"/>
+  <text x="128" y="61" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="700" fill="#DC2626" letter-spacing="2.4">CREATOR OPS HUB · v2.0.0</text>
+  <!-- main headline -->
+  <text x="72" y="168" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" font-size="56" font-weight="800" fill="#111827" letter-spacing="-1">创作者底座与复盘工作台</text>
+  <text x="72" y="218" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="400" fill="#4B5563">一份人设、一条契约、一张漏斗复盘表，把零散工具管成能持续迭代的流水线</text>
+  <!-- 3 quiet pill tags -->
+  <g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif" font-size="14" font-weight="600" fill="#374151">
+    <rect x="72" y="246" width="118" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+    <text x="131" y="268" text-anchor="middle">统一身份契约</text>
+    <rect x="204" y="246" width="118" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+    <text x="263" y="268" text-anchor="middle">六层漏斗归因</text>
+    <rect x="336" y="246" width="132" height="34" rx="17" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1.2"/>
+    <text x="402" y="268" text-anchor="middle">合规校验与打包</text>
+  </g>
+  <!-- right geometric seal stamp -->
+  <g transform="translate(946, 120)">
+    <rect x="0" y="0" width="144" height="144" rx="18" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+    <rect x="10" y="10" width="124" height="124" rx="12" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-opacity="0.65"/>
+    <text x="72" y="96" text-anchor="middle" font-family="Noto Serif SC,PingFang SC,Microsoft YaHei,serif" font-size="76" font-weight="700" fill="#DC2626">管</text>
+  </g>
+  <!-- bottom caption -->
+  <text x="72" y="344" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#78716C" letter-spacing="1.2">ZERO DEPENDENCIES · PYTHON 3.9+ · MIT LICENSE</text>
+  <text x="1128" y="344" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5" fill="#78716C" letter-spacing="1.2">github.com/zhengycsh/bananapai-creator-ops</text>
+</svg>

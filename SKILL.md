@@ -1,36 +1,34 @@
 ---
 name: creator-ops-hub
-description: 补齐自媒体创作者 16 阶段工程化底座（Stage 1 唯一人设 Schema + Stage 13 六层漏斗纯白复盘看板与幂等语料回写 + Stage 14 新 Skill 模板与隐私/协议 CI 校验 + Stage 16 WorkBuddy/SkillHub 安全打包与草稿箱分发契约）。当用户提到"配置创作者人设"、"做内容数据复盘"、"六层漏斗诊断"、"检查新 Skill 是否合规"或"打包上传 SkillHub"时触发。
+description: 创作者运营与 Skill 工程化底座。用于初始化或校验唯一人设 profile.json、校验跨仓库产物契约 pipeline.yaml、诊断平台导出 CSV 的六层内容漏斗并支持幂等回写与回滚、脚手架新建合规 Skill、校验结构/隐私/协议与 README 质量、以及批量打包上传 WorkBuddy/SkillHub 的纯净 .zip。不用于自动无人群发内容或绕过平台风控。
 ---
 
-# creator-ops-hub · 创作者工程化底座与增长中枢
+# creator-ops-hub
 
-> 把个人散落经验变成**可复用、可审计、零泄露、可四端上架**的创作者操作系统。覆盖 V6.1 蓝图中最后 4 个底座阶段（Stages 1 / 13 / 14 / 16）。
+把写稿、做图卡、剪视频几个工具串成一条能反复跑、能复盘、能放心开源的流水线。全部核心脚本只用 Python 3.9+ 标准库。
 
-## 四个核心工具（全部零第三方依赖）
+## 先判断你现在要做什么
 
-1. **Stage 1 · 唯一人设源（`validate_profile.py`）**
-   ```bash
-   python scripts/validate_profile.py assets/profile.example.json
-   ```
-   校验账号定位、默认画幅、禁用词表与配色偏好，严禁在开源模板中混入真实邮箱、私有 ID 或 API Key。
+- **刚起步，还没统一人设**：读 `skills/creator-profile/SKILL.md`，用 3 问冷启动或历史旧稿反推生成 `profile.json`，再跑 `scripts/validate_profile.py`。
+- **发完一批内容想找掉点**：读 `references/metrics.md`，把后台导出的 CSV 交给 `scripts/funnel_review.py`，再视需要用 `scripts/apply_delta.py` 幂等回写爆款钩子（录错可 `--rollback`）。
+- **检查上下游文件格式有没有断**：对照 `pipeline.yaml` 运行 `scripts/validate_contract.py --stage <id> <file>`。
+- **新建或审查一个 Skill**：用 `scripts/new_skill.py` 复制 10 文件标准脚手架，再用 `scripts/validate_skill.py --check-readme` 检查断链、密钥泄露、协议风险与 README 质量。
+- **打包上架 WorkBuddy / SkillHub**：先读 `references/security_audit_checklist.md`，再跑 `scripts/pack_skillhub_zip.py` 或 `scripts/pack_all.py`。
+- **涉及把成品发往内容平台**：先读 `references/draft_box_publish_contract.md`，默认只推草稿箱并保留 AI 生成标识声明。
 
-2. **Stage 13 · 六层漏斗复盘与幂等回写（`funnel_review.py` + `apply_delta.py`）**
-   ```bash
-   python scripts/funnel_review.py assets/sample_metrics.csv --html-out out/funnel_report.html
-   python scripts/apply_delta.py assets/sample_metrics.csv --store out/winning_hooks.jsonl
-   ```
-   定位「曝光 → 点击率 → 首屏留存 → 完播/读完 → 互动收藏 → 关注转化」真正掉点；**同一份 CSV 重跑十遍也绝不重复累加（SHA-256 幂等保护）**。
+## 常用命令
 
-3. **Stage 14 · Skill 合规校验闸门（`validate_skill.py`）**
-   ```bash
-   python scripts/validate_skill.py /path/to/any-skill
-   ```
-   检查 frontmatter、`SKILL.md < 500` 行、`manifest.json`、`LICENSE`、**明文密钥/私人路径泄露**、以及 `cinetic` / `PolyForm` / `AGPL` 风险引用。
+```bash
+python scripts/validate_profile.py assets/profile.example.json
+python scripts/validate_contract.py --stage profile assets/profile.example.json
+python scripts/funnel_review.py assets/sample_metrics.csv --html-out out/funnel_report.html
+python scripts/apply_delta.py assets/sample_metrics.csv --store out/winning_hooks.jsonl
+python scripts/new_skill.py my-new-skill --author your-handle --out-dir out/
+python scripts/validate_skill.py . --check-readme
+python scripts/pack_skillhub_zip.py . -o out/creator-ops-hub.zip
+```
 
-4. **Stage 16 · WorkBuddy / SkillHub 安全打包（`pack_skillhub_zip.py`）**
-   ```bash
-   python scripts/pack_skillhub_zip.py /path/to/any-skill -o out/my-skill.zip
-   ```
-   自动先跑 `validate_skill.py`（未通过拒绝打包），排除 `__pycache__`、`state/`、`.env`、`.git` 后生成干净 `.zip`。
-   发布成品到各内容平台时，严格遵守 [references/draft_box_publish_contract.md](references/draft_box_publish_contract.md)（**默认仅推草稿箱 + 强制保留 AI 标识声明**）。
+## 边界
+
+- 没导出的后台指标不会靠猜补齐。
+- 默认不带浏览器 Cookie、不自动公开发文、不上传任何本地私密配置。

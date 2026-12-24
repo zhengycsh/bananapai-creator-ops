@@ -1,0 +1,4 @@
+interface:
+  display_name: "创作者底座与复盘工作台"
+  short_description: "统一人设配置、产物契约校验、六层漏斗复盘与 Skill 安全打包。"
+  default_prompt: "帮我初始化或校验创作者人设 profile.json，或根据导出的 CSV 跑一份六层漏斗复盘看板。"

@@ -1,0 +1,95 @@
+# bananapai 创作者全链路数据契约（pipeline.yaml）
+# 下游只读上游契约字段，不耦合上游实现；使用 scripts/validate_contract.py 校验。
+version: "2.0.0"
+suite: "bananapai-creator-suite"
+
+stages:
+  - id: profile
+    repo: "bananapai-creator-ops"
+    description: "唯一账号人设与禁写边界"
+    inputs:
+      - "optional: historical_articles/*.md"
+    outputs:
+      - path: "profile.json"
+        type: "json"
+        required_keys:
+          - account_name
+          - positioning
+          - audience
+          - tracks
+          - default_video_aspect
+          - visual_palette
+          - voice_rules
+          - banned_words
+
+  - id: radar
+    repo: "bananapai-radar"
+    description: "双轨权威信源与科技大佬热点抓取"
+    inputs:
+      - "profile.json"
+    outputs:
+      - path: "topics.json"
+        type: "json"
+        required_keys:
+          - items
+
+  - id: gzh_article
+    repo: "bananapai-gzh-writer"
+    description: "公众号评测长文与纯白预览页"
+    inputs:
+      - "topics.json"
+      - "profile.json"
+    outputs:
+      - path: "draft.md"
+        type: "markdown"
+        min_bytes: 500
+      - path: "preview.html"
+        type: "html"
+        min_bytes: 1000
+
+  - id: xhs_cards
+    repo: "bananapai-xhs-cards"
+    description: "小红书 3:4 图卡、多尺寸封面与原速 GIF"
+    inputs:
+      - "draft.md"
+      - "profile.json"
+    outputs:
+      - path: "cards.json"
+        type: "json"
+        required_keys:
+          - deck_title
+          - xhs_title
+          - cards
+
+  - id: video_factory
+    repo: "bananapai-video-factory"
+    description: "9:16 真 2K 竖屏分镜、词锁字幕、瞬态音效与 QA 报告"
+    inputs:
+      - "draft.md"
+      - "profile.json"
+    outputs:
+      - path: "topic_spec.json"
+        type: "json"
+        required_keys:
+          - project_id
+          - title
+          - aspect
+          - width
+          - height
+          - segments
+      - path: "timeline.json"
+        type: "json"
+        required_keys:
+          - shots
+
+  - id: funnel_review
+    repo: "bananapai-creator-ops"
+    description: "六层漏斗归因诊断与幂等爆款回写"
+    inputs:
+      - "metrics.csv"
+    outputs:
+      - path: "funnel_report.html"
+        type: "html"
+        min_bytes: 800
+      - path: "winning_hooks.jsonl"
+        type: "jsonl"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "your-skill-id"
+  short_description: "One-line description."
+  default_prompt: "Run your-skill-id on this task."

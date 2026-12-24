@@ -17,7 +17,7 @@ EXCLUDE_PARTS = {"__pycache__", ".git", "state", "watch_out", "out", "dist"}
 EXCLUDE_NAMES = {".env", ".DS_Store", "Thumbs.db"}
 
 
-def pack_zip(skill_dir: Path, out_zip: Path) -> int:
+def pack_zip(skill_dir: Path, out_zip: Path, write_sha: bool = True) -> int:
     errs, _ = validate_skill.validate_skill_dir(skill_dir)
     if errs:
         raise RuntimeError(f"打包前校验未通过：{errs}")
@@ -34,6 +34,9 @@ def pack_zip(skill_dir: Path, out_zip: Path) -> int:
                 continue
             zf.write(p, arcname=f"{skill_dir.name}/{rel.as_posix()}")
             count += 1
+    if write_sha:
+        digest = hashlib.sha256(out_zip.read_bytes()).hexdigest()
+        out_zip.with_suffix(out_zip.suffix + ".sha256").write_text(f"{digest}  {out_zip.name}\n", encoding="utf-8")
     return count
 
 

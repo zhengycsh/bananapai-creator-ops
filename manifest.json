@@ -1,13 +1,13 @@
 {
   "name": "creator-ops-hub",
-  "display_name": "创作者底座与增长闭环中枢（bananapai-creator-ops）",
-  "version": "1.5.0",
-  "description": "补齐自媒体 16 阶段最后 4 环（Stage 1 唯一人设源 / Stage 13 六层漏斗复盘+幂等回写 / Stage 14 新 Skill 模板与隐私合规校验 CI / Stage 16 四端分发 marketplace.json + WorkBuddy/SkillHub 安全打包）。MIT 协议，全部核心脚本零第三方依赖。",
+  "display_name": "创作者底座与复盘工作台",
+  "version": "2.0.0",
+  "description": "面向中文自媒体与科技博主的工程化底座：用一份 profile.json 统一全链路人设，用 pipeline.yaml 约束六仓产物契约，用六层漏斗 CSV 诊断掉点并支持幂等回写与回滚，内置完整 10 文件 Skill 脚手架、README 质量与隐私 CI 校验、以及 WorkBuddy/SkillHub 安全打包。",
   "license": "MIT",
   "author": "zhengycsh",
   "homepage": "https://github.com/zhengycsh/bananapai-creator-ops",
-  "triggers": ["创作者人设配置", "内容数据复盘", "六层漏斗", "校验Skill", "打包SkillHub", "creator-ops-hub"],
-  "tags": ["人设模板", "数据复盘", "漏斗分析", "Skill校验", "WorkBuddy", "SkillHub", "ClawHub"],
+  "triggers": ["配置创作者人设", "反推人设", "六层漏斗复盘", "回滚爆款库", "校验产物契约", "新建 Skill", "校验 Skill 合规", "批量打包 SkillHub"],
+  "tags": ["自媒体底座", "创作者运营", "漏斗复盘", "Skill脚手架", "契约校验", "WorkBuddy"],
   "permissions": {
     "filesystem": "workspace_only",
     "network": "none",
