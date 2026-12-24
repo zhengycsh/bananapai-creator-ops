@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 import zipfile
 from pathlib import Path
@@ -44,7 +45,10 @@ def main() -> int:
     src = Path(args.skill_dir).resolve()
     out = Path(args.output) if args.output else Path("out") / f"{src.name}.zip"
     n = pack_zip(src, out)
-    print(f"[pack_skillhub_zip] OK -> {out} | files={n} | bytes={out.stat().st_size}")
+    digest = hashlib.sha256(out.read_bytes()).hexdigest()
+    sha_file = out.with_suffix(out.suffix + ".sha256")
+    sha_file.write_text(f"{digest}  {out.name}\n", encoding="utf-8")
+    print(f"[pack_skillhub_zip] OK -> {out} | files={n} | bytes={out.stat().st_size} | sha256={digest[:16]}...")
     return 0
 
 

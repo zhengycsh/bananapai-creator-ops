@@ -1,6 +1,6 @@
 # bananapai-creator-ops
 
-> **创作者底座与增长闭环中枢（Skill ID: `creator-ops-hub` · v1.0.0 · MIT）**
+> **创作者底座与增长闭环中枢（Skill ID: `creator-ops-hub` · v1.5.0 · MIT）**
 >
 > **统一 `bananapai-` 开源 16 阶段全家桶的最后 4 环：Stage 1 唯一人设源 · Stage 13 六层漏斗纯白复盘与幂等回写 · Stage 14 新 Skill 模板与安全 CI 校验 · Stage 16 `.claude-plugin/marketplace.json` + WorkBuddy/SkillHub 安全 `.zip` 打包。**
 

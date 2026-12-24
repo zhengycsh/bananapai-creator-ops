@@ -1,7 +1,7 @@
 {
   "name": "creator-ops-hub",
   "display_name": "创作者底座与增长闭环中枢（bananapai-creator-ops）",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "补齐自媒体 16 阶段最后 4 环（Stage 1 唯一人设源 / Stage 13 六层漏斗复盘+幂等回写 / Stage 14 新 Skill 模板与隐私合规校验 CI / Stage 16 四端分发 marketplace.json + WorkBuddy/SkillHub 安全打包）。MIT 协议，全部核心脚本零第三方依赖。",
   "license": "MIT",
   "author": "zhengycsh",

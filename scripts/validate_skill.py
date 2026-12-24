@@ -19,6 +19,9 @@ HOME_PATH_RE = re.compile(r"C:\\Users\\[A-Za-z0-9_]+|/Users/[A-Za-z0-9_]+", re.I
 BANNED_RE = re.compile(r"polyform\s+noncommercial|sfx_xiaolin_uvr", re.I)
 
 
+LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#]+)(?:#[^)]*)?\)")
+
+
 def validate_skill_dir(root: Path) -> Tuple[List[str], List[str]]:
     errors: List[str] = []
     warnings: List[str] = []
@@ -30,9 +33,16 @@ def validate_skill_dir(root: Path) -> Tuple[List[str], List[str]]:
         txt = sk_md.read_text(encoding="utf-8-sig")
         if not txt.startswith("---"):
             errors.append("SKILL.md 缺少 YAML frontmatter")
+        else:
+            fm = txt.split("---", 2)[1] if txt.count("---") >= 2 else ""
+            if "name:" not in fm or "description:" not in fm:
+                errors.append("SKILL.md frontmatter 缺少 name 或 description")
         lines = txt.splitlines()
         if len(lines) > 500:
             warnings.append(f"SKILL.md 共 {len(lines)} 行，建议精简至 < 500 行（渐进加载）")
+
+    if not (root / "tests").exists():
+        warnings.append("缺少 tests/ 自动化测试目录（建议补齐 TDD 验证）")
 
     mf = root / "manifest.json"
     if not mf.exists():
@@ -62,6 +72,13 @@ def validate_skill_dir(root: Path) -> Tuple[List[str], List[str]]:
             errors.append(f"[{rel}] 检测到疑似明文密钥或私有凭据路径")
         if p.name not in ("validate_skill.py", "security_audit_checklist.md") and HOME_PATH_RE.search(txt):
             warnings.append(f"[{rel}] 检测到本机用户名绝对路径，建议脱敏为相对路径")
+        if p.suffix.lower() == ".md":
+            for tgt in LINK_RE.findall(txt):
+                tgt = tgt.strip()
+                if tgt.startswith(("http://", "https://", "mailto:", "data:", "/")):
+                    continue
+                if not (p.parent / tgt).resolve().exists():
+                    errors.append(f"[{rel}] 断链（目标不存在）：{tgt}")
         if p.name not in ("validate_skill.py", "gate_licenses.py", "ATTRIBUTION.md", "security_audit_checklist.md") and BANNED_RE.search(txt):
             warnings.append(f"[{rel}] 含受限协议/本地私有音频关键词，请复核")
 
