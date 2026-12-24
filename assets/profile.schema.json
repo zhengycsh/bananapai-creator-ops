@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical Creator Profile Schema",
+  "type": "object",
+  "required": ["account_name", "positioning", "audience", "tracks", "default_video_aspect", "visual_palette", "voice_rules", "banned_words"],
+  "properties": {
+    "account_name": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "positioning": { "type": "string", "minLength": 6, "maxLength": 120 },
+    "audience": { "type": "string", "minLength": 4, "maxLength": 80 },
+    "tracks": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "default_video_aspect": { "type": "string", "enum": ["9:16"] },
+    "visual_palette": {
+      "type": "object",
+      "required": ["background", "ink", "accent"],
+      "properties": {
+        "background": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "ink": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "voice_rules": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "banned_words": { "type": "array", "items": { "type": "string" } },
+    "bio_short": { "type": "string", "maxLength": 80 },
+    "auto_reply_hint": { "type": "string", "maxLength": 120 }
+  }
+}

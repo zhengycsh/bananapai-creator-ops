@@ -1,0 +1,17 @@
+{
+  "name": "your-skill-id",
+  "display_name": "你的技能名称",
+  "version": "1.0.0",
+  "description": "简洁说明技能作用与核心边界。",
+  "license": "MIT",
+  "author": "your-github-handle",
+  "homepage": "https://github.com/your-github-handle/your-skill-repo",
+  "triggers": ["触发词1", "触发词2"],
+  "tags": ["效率", "创作"],
+  "permissions": {
+    "filesystem": "workspace_only",
+    "network": "none",
+    "shell": "python_local_script"
+  },
+  "dependencies": { "python": ">=3.9" }
+}

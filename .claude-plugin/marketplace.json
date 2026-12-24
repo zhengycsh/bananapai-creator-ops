@@ -1,0 +1,19 @@
+{
+  "name": "bananapai-creator-suite",
+  "owner": {
+    "name": "zhengycsh",
+    "url": "https://github.com/zhengycsh"
+  },
+  "metadata": {
+    "description": "Complete 16-stage open-source MIT creator Skills suite for AI & tech bloggers (mass-appeal radar, writing guardrails, WeChat longform, Xiaohongshu 3:4 pure-white cards, 9:16 2K video factory, and creator ops/funnel/packaging).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    { "name": "bananapai-radar", "source": "https://github.com/zhengycsh/bananapai-radar", "description": "80% 大众向泛科技爆款选题雷达 v7.1（17 权威源 + 20 科技大佬 + X≥40% + 3h 巡检 + 飞书 Schema 2.0）" },
+    { "name": "bananapai-creator-rules", "source": "https://github.com/zhengycsh/bananapai-creator-rules", "description": "AI 与科技创作者 5 条写作铁律 v1.1（10 组 ❌/✅ + Humanizer-zh 原则 + 自检脚本）" },
+    { "name": "bananapai-gzh-writer", "source": "https://github.com/zhengycsh/bananapai-gzh-writer", "description": "公众号爆款评测长文写作引擎 V4.5（真图门禁 + 去AI味≤10 + 一键 Markdown→纯白 HTML）" },
+    { "name": "bananapai-xhs-cards", "source": "https://github.com/zhengycsh/bananapai-xhs-cards", "description": "小红书纯白极简 3:4 图卡工厂 v1.2（零生图 API + 3 套纯白主题 + 900×383 封面）" },
+    { "name": "bananapai-video-factory", "source": "https://github.com/zhengycsh/bananapai-video-factory", "description": "9:16 真 2K 竖屏短视频工厂 v1.2（28 卡图鉴 + 词锁对齐 + 剪映草稿规划 + 纯数学瞬态 SFX + 禁用 cinetic）" },
+    { "name": "bananapai-creator-ops", "source": "https://github.com/zhengycsh/bananapai-creator-ops", "description": "创作者底座与增长中枢 v1.0（人设 Schema + 六层漏斗纯白复盘 + 幂等回写 + SkillHub 安全打包）" }
+  ]
+}
