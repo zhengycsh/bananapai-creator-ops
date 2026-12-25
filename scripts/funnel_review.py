@@ -74,12 +74,18 @@ def diagnose_row(r: Dict[str, str]) -> dict:
     eng_rate = (saves + shares) / max(1, clk)
     fol_rate = follows / max(1, clk)
 
-    if ctr < 0.06:
+    if ctr < 0.06 and comp >= 0.45:
+        bottleneck, action = "好内容被标题埋没", "完播健康但点击弱：只改标题/封面（数字+反差），正文别大动"
+    elif ctr >= 0.08 and stay3 > 0 and stay3 < 0.55:
+        bottleneck, action = "开头未兑现标题承诺", "点击强但 3 秒掉人：删掉开场铺垫，第 1 帧直接亮标题里的证据"
+    elif ctr < 0.06:
         bottleneck, action = "点击率偏低（标题/封面）", "换用「反常识数字 + 普通人痛点」钩子，去掉工程黑话"
     elif stay3 > 0 and stay3 < 0.60:
         bottleneck, action = "前 3 秒/首屏流失", "首帧或首行直接扔真图与冲突，删掉铺垫寒暄"
     elif comp > 0 and comp < 0.40:
         bottleneck, action = "完播/读完率偏弱", "压缩单段至 40–50 字，每 3–4 秒刷新视觉信息"
+    elif comp >= 0.45 and eng_rate < 0.12:
+        bottleneck, action = "有共鸣缺收藏锚点", "读完了却没转存：补一张可截图对比表或 3 行行动卡"
     elif eng_rate < 0.12:
         bottleneck, action = "收藏转发偏弱", "补充可对照的对比表、清单或能截图的金句卡"
     elif fol_rate < 0.03:
@@ -164,28 +170,28 @@ def render_html(items: List[dict]) -> str:
 <title>六层内容漏斗复盘看板 · creator-ops-hub</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:#FFFFFF;color:#111827;font-family:"PingFang SC","Microsoft YaHei UI",-apple-system,sans-serif;line-height:1.55}}
-.wrap{{max-width:1240px;margin:0 auto;padding:30px 24px 56px}}
-header{{border-bottom:1.5px solid #111827;padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}}
-.kicker{{font-size:11.5px;font-weight:700;color:#DC2626;letter-spacing:.08em;margin-bottom:4px}}
-h1{{font-size:24px;font-weight:800}}
-.meta{{font-size:12.5px;color:#6B7280}}
-.kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 14px}}
-.kpi{{background:#FFFFFF;border:1px solid #E5E7EB;border-top:3px solid #111827;border-radius:6px;padding:15px}}
-.kpi.red{{border-top-color:#DC2626}}
-.kpi .lbl{{font-size:12px;color:#6B7280;font-weight:600}}
-.kpi .val{{font-size:28px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}}
-.kpi.red .val{{color:#DC2626}}
-.corr{{background:#F8FAFC;border:1px solid #E5E7EB;border-left:3px solid #111827;border-radius:4px;padding:10px 14px;font-size:12.5px;color:#374151;margin-bottom:18px}}
-table{{width:100%;border-collapse:collapse;font-size:12.5px;border:1px solid #E5E7EB}}
-th,td{{padding:11px 10px;border-bottom:1px solid #F1F5F9;text-align:left;vertical-align:top}}
-th{{background:#F8FAFC;color:#4B5563;font-size:11.5px;font-weight:700;white-space:nowrap}}
-.sub{{font-size:11px;color:#6B7280}}
-.bar{{height:5px;background:#F3F4F6;border-radius:99px;margin-top:5px;width:84px;overflow:hidden}}
-.bar i{{display:block;height:100%;background:#111827}}
-.pill{{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-bottom:3px}}
-.tag-win{{background:#FEF2F2;color:#DC2626;border:1px solid #FECACA}}
-.tag-warn{{background:#F4F4F5;color:#27272A;border:1px solid #E4E4E7}}
+body{{background:#FAF9F6;color:#0F1115;font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI",-apple-system,sans-serif;line-height:1.55}}
+.wrap{{max-width:1240px;margin:0 auto;padding:34px 28px 60px}}
+header{{border-bottom:1.5px solid #0F1115;padding-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}}
+.kicker{{font-family:ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;color:#C81E1E;letter-spacing:.14em;margin-bottom:6px}}
+h1{{font-family:Georgia,"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:800;letter-spacing:-.01em}}
+.meta{{font-size:12.5px;color:#52525B}}
+.kpis{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 16px}}
+.kpi{{background:#FFFFFF;border:1px solid #E5E2DC;border-top:2.5px solid #0F1115;border-radius:4px;padding:18px 20px}}
+.kpi.red{{border-top-color:#C81E1E}}
+.kpi .lbl{{font-size:11.5px;color:#71717A;font-weight:700;letter-spacing:.06em;text-transform:uppercase}}
+.kpi .val{{font-family:Georgia,"Noto Serif SC",serif;font-size:34px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1}}
+.kpi.red .val{{color:#C81E1E}}
+.corr{{background:#FFFFFF;border:1px solid #E5E2DC;border-left:3.5px solid #0F1115;border-radius:4px;padding:11px 16px;font-size:12.5px;color:#3F3F46;margin-bottom:18px}}
+table{{width:100%;border-collapse:collapse;font-size:12.5px;background:#FFFFFF;border:1px solid #E5E2DC}}
+th,td{{padding:12px 11px;border-bottom:1px solid #F0EDE8;text-align:left;vertical-align:top}}
+th{{background:#F4F2EC;color:#3F3F46;font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap}}
+.sub{{font-size:11px;color:#71717A}}
+.bar{{height:4px;background:#EFECE6;border-radius:99px;margin-top:6px;width:84px;overflow:hidden}}
+.bar i{{display:block;height:100%;background:#0F1115}}
+.pill{{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;margin-bottom:3px}}
+.tag-win{{background:#FEF2F2;color:#C81E1E;border:1px solid #FECACA}}
+.tag-warn{{background:#F4F2EC;color:#27272A;border:1px solid #E5E2DC}}
 footer{{margin-top:18px;font-size:12px;color:#6B7280}}
 </style>
 </head>

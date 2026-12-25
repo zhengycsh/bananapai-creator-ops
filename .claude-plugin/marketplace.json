@@ -15,31 +15,31 @@
     {
       "name": "ai-creator-5-rules",
       "source": { "source": "github", "repo": "zhengycsh/bananapai-creator-rules" },
-      "version": "2.0.0",
+      "version": "2.5.0",
       "description": "5 条写作规则与整段改写前后对照、共享禁词表与轻量自检脚本。"
     },
     {
       "name": "gzh-viral-review-writer",
       "source": { "source": "github", "repo": "zhengycsh/bananapai-gzh-writer" },
-      "version": "6.5.0",
+      "version": "7.0.0",
       "description": "公众号科技评测工作流：双皮肤纯白极简排版、去 AI 味诊断、数字对账与双端体检。"
     },
     {
       "name": "xhs-card-studio",
       "source": { "source": "github", "repo": "zhengycsh/bananapai-xhs-cards" },
-      "version": "2.0.0",
+      "version": "2.5.0",
       "description": "小红书 3:4 纯白知识图卡（含真图混排）、多尺寸封面、2.35:1 安全区与原速 GIF 压制。"
     },
     {
       "name": "cinema-video-factory",
       "source": { "source": "github", "repo": "zhengycsh/bananapai-video-factory" },
-      "version": "3.0.0",
+      "version": "4.0.0",
       "description": "9:16 2K 竖屏视频工厂：50 张中性配方卡、公共域 3D 世界地图、词锁字幕、剪映规划与渲染 QA。"
     },
     {
       "name": "creator-ops-hub",
       "source": { "source": "github", "repo": "zhengycsh/bananapai-creator-ops" },
-      "version": "2.0.0",
+      "version": "2.5.0",
       "description": "统一人设配置、跨仓数据契约校验、六层漏斗复盘回滚、10 文件脚手架与安全打包。"
     }
   ]

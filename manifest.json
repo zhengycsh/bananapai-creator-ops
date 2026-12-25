@@ -1,7 +1,7 @@
 {
   "name": "creator-ops-hub",
   "display_name": "创作者底座与复盘工作台",
-  "version": "2.0.0",
+  "version": "2.5.0",
   "description": "面向中文自媒体与科技博主的工程化底座：用一份 profile.json 统一全链路人设，用 pipeline.yaml 约束六仓产物契约，用六层漏斗 CSV 诊断掉点并支持幂等回写与回滚，内置完整 10 文件 Skill 脚手架、README 质量与隐私 CI 校验、以及 WorkBuddy/SkillHub 安全打包。",
   "license": "MIT",
   "author": "zhengycsh",

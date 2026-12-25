@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.0 (2026-12-25)
+
+- 重绘瑞士网格漏斗 SVG 封面与动态漏斗瓶颈 GIF；`funnel_review.py` 新增「好内容被标题埋没 / 开头未兑现标题承诺 / 有共鸣缺收藏锚点」三类交叉归因，看板升级为 `#FAF9F6` 棉白底 + 衬线大字 KPI。
+- 同步 `.claude-plugin/marketplace.json` 全部 6 个仓库的最新版本号。
+
 ## 2.0.0 (2026-12-24)
 
 - 重写 `README.md` 并新增 `README.en.md`、`docs/readme-cover.svg`、`docs/workflow_ops.gif` 与完整未截断 `docs/funnel_preview.png`。
