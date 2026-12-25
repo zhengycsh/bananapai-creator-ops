@@ -104,9 +104,10 @@ def validate_skill_dir(root: Path, check_readme: bool = False) -> Tuple[List[str
         txt = p.read_text(encoding="utf-8", errors="ignore")
         if SECRET_RE.search(txt):
             errors.append(f"[{rel}] 检测到疑似明文密钥或私有凭据路径")
-        if p.name not in ("validate_skill.py", "security_audit_checklist.md") and HOME_PATH_RE.search(txt):
+        in_upstream = rel.startswith("upstream/")
+        if not in_upstream and p.name not in ("validate_skill.py", "security_audit_checklist.md") and HOME_PATH_RE.search(txt):
             warnings.append(f"[{rel}] 检测到本机用户名绝对路径，建议脱敏为相对路径")
-        if p.suffix.lower() == ".md":
+        if not in_upstream and p.suffix.lower() == ".md":
             for tgt in LINK_RE.findall(txt):
                 tgt = tgt.strip()
                 if tgt.startswith(("http://", "https://", "mailto:", "data:", "/")):
@@ -117,6 +118,7 @@ def validate_skill_dir(root: Path, check_readme: bool = False) -> Tuple[List[str
             p.name in ("validate_skill.py", "gate_licenses.py", "ATTRIBUTION.md", "security_audit_checklist.md", "audio_and_sfx_policy.md")
             or "license-banlist" in txt
             or '"banned_sources"' in txt
+            or in_upstream
         )
         if not is_allowlisted_doc and BANNED_RE.search(txt):
             warnings.append(f"[{rel}] 含受限协议/本地私有音频关键词，请复核")

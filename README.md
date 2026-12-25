@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v2.5.0-DC2626?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v3.0.0-DC2626?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-374151?style=flat-square">
@@ -80,6 +80,9 @@ npx skills add zhengycsh/bananapai-creator-ops
 需要手动在终端跑脚本时：
 
 ```bash
+# 检查任意仓库 upstream/ 目录的协议合规与 LICENSE 完整性
+python scripts/check_upstream_licenses.py ../bananapai-video-factory ../bananapai-gzh-writer
+
 # 校验人设配置与跨仓产物契约
 python scripts/validate_profile.py assets/profile.example.json
 python scripts/validate_contract.py --stage profile assets/profile.example.json
