@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/readme-cover.svg" alt="Creator Ops Hub" width="100%">
+  <img src="./docs/readme-cover.png" alt="Creator Ops Hub" width="100%">
 </p>
 
 <p align="center">
